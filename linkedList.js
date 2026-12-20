@@ -47,12 +47,37 @@ function linkedList() {
     }
   }
 
-  /*
   function at(index) {
+    if (index < 0) {
+      return undefined;
+    }
+    const listSize = size();
+    let current = headNode;
+    for (let i = 0; i < listSize; i++) {
+      if (i === index) {
+        break;
+      }
+      current = current.nextNode;
+    }
+    if (current === null) {
+      return undefined;
+    }
+    return current.value;
   }
 
   function pop() {
+    if (headNode === null) {
+      return undefined;
+    }
+
+    let capturedValue = head();
+    headNode = headNode.nextNode;
+    return capturedValue;
   }
+
+  /*
+
+  
 
   function contains(value) {
   }
@@ -73,25 +98,30 @@ function linkedList() {
     size,
     head,
     tail,
+    at,
+    pop,
   };
 }
 
 const test = linkedList();
+test.append("НОЛЬ");
+test.append("ОДИН");
+test.append("ДВА");
+test.append("ТРИ");
 console.log(JSON.stringify(test));
-test.prepend("New");
-console.log(JSON.stringify(test));
-test.prepend("Newest");
-console.log(JSON.stringify(test));
-test.append("A");
-console.log(JSON.stringify(test));
-test.prepend("Headmaster");
-console.log(JSON.stringify(test));
-console.log(JSON.stringify(test.size()));
-console.log(JSON.stringify(test.head()));
-console.log(test.size());
+// console.log(test.size());
+// console.log(test.head());
+// console.log(test.tail());
+console.log(test.at(-1));
+console.log(test.at(0));
+console.log(test.at(1));
+console.log(test.at(2));
+console.log(test.at(3));
+console.log(test.at(4));
+
 console.log(test.head());
-console.log(JSON.stringify(test.tail()));
-console.log(test.tail());
+console.log(test.pop());
+console.log(test.head());
 
 // console.log(JSON.stringify(test.headNode));
 // console.log(JSON.stringify(test.headNode));
