@@ -75,18 +75,45 @@ function linkedList() {
     return capturedValue;
   }
 
-  /*
-
-  
-
   function contains(value) {
+    let current = headNode;
+    while (current !== null) {
+      if (current.value !== value) {
+        current = current.nextNode;
+      }
+      return true;
+    }
+    return false;
   }
 
   function findIndex(value) {
+    let current = headNode;
+    let index = 0;
+    while (current !== null) {
+      if (current.value === value) {
+        return index;
+      }
+      index++;
+      current = current.nextNode;
+    }
+    return -1;
   }
 
   function toString() {
+    let current = headNode;
+    if (headNode === null) return "";
+    const listData = [];
+    while (current !== null) {
+      listData.push(`( ${current.value} )`);
+      current = current.nextNode;
+    }
+    listData.push(`null`);
+    return listData.join(" -> ");
   }
+
+  /*
+  function insertAt(index, ...values) {}
+  function removeAt(index) {}
   */
 
   return {
@@ -100,28 +127,10 @@ function linkedList() {
     tail,
     at,
     pop,
+    contains,
+    findIndex,
+    toString,
   };
 }
 
-const test = linkedList();
-test.append("НОЛЬ");
-test.append("ОДИН");
-test.append("ДВА");
-test.append("ТРИ");
-console.log(JSON.stringify(test));
-// console.log(test.size());
-// console.log(test.head());
-// console.log(test.tail());
-console.log(test.at(-1));
-console.log(test.at(0));
-console.log(test.at(1));
-console.log(test.at(2));
-console.log(test.at(3));
-console.log(test.at(4));
-
-console.log(test.head());
-console.log(test.pop());
-console.log(test.head());
-
-// console.log(JSON.stringify(test.headNode));
-// console.log(JSON.stringify(test.headNode));
+export default linkedList;
