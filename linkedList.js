@@ -14,6 +14,7 @@ function linkedList() {
       current.nextNode = createNode(value);
     }
   }
+
   function prepend(value) {
     headNode = createNode(value, headNode);
   }
@@ -111,10 +112,61 @@ function linkedList() {
     return listData.join(" -> ");
   }
 
-  /*
-  function insertAt(index, ...values) {}
-  function removeAt(index) {}
-  */
+  function insertAt(index, ...values) {
+    const listSize = size();
+
+    if (index < 0 || index > listSize) {
+      throw new RangeError("Индекс за пределами допустимого диапазона");
+    }
+
+    let previous = null;
+    let current = headNode;
+
+    for (let i = 0; i < listSize; i++) {
+      if (i === index) {
+        break;
+      }
+      previous = current;
+      current = current.nextNode;
+    }
+
+    if (index === 0) {
+      for (const value of values.reverse()) {
+        headNode = createNode(value, headNode);
+      }
+    } else {
+      for (const value of values) {
+        previous.nextNode = createNode(value, current);
+        previous = previous.nextNode;
+      }
+    }
+  }
+
+  function removeAt(index) {
+    const listSize = size();
+    if (index < 0 || index >= listSize) {
+      throw new RangeError("Попытка удаления за пределами диапазона");
+    }
+    if (index === 0) {
+      headNode = headNode.nextNode;
+      return;
+    }
+
+    let previous = headNode;
+    let current = headNode.nextNode;
+
+    for (let i = 1; i < listSize; i++) {
+      if (index === i) {
+        break;
+      }
+      previous = current;
+      current = current.nextNode;
+
+      console.log("loop");
+    }
+
+    previous.nextNode = current.nextNode;
+  }
 
   return {
     get headNode() {
@@ -130,6 +182,8 @@ function linkedList() {
     contains,
     findIndex,
     toString,
+    insertAt,
+    removeAt,
   };
 }
 
