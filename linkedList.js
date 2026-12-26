@@ -81,8 +81,9 @@ function linkedList() {
     while (current !== null) {
       if (current.value !== value) {
         current = current.nextNode;
+      } else {
+        return true;
       }
-      return true;
     }
     return false;
   }
@@ -119,10 +120,17 @@ function linkedList() {
       throw new RangeError("Индекс за пределами допустимого диапазона");
     }
 
-    let previous = null;
-    let current = headNode;
+    if (index === 0) {
+      for (const value of values.reverse()) {
+        headNode = createNode(value, headNode);
+      }
+      return;
+    }
 
-    for (let i = 0; i < listSize; i++) {
+    let previous = headNode;
+    let current = headNode.nextNode;
+
+    for (let i = 1; i < listSize; i++) {
       if (i === index) {
         break;
       }
@@ -130,15 +138,9 @@ function linkedList() {
       current = current.nextNode;
     }
 
-    if (index === 0) {
-      for (const value of values.reverse()) {
-        headNode = createNode(value, headNode);
-      }
-    } else {
-      for (const value of values) {
-        previous.nextNode = createNode(value, current);
-        previous = previous.nextNode;
-      }
+    for (const value of values) {
+      previous.nextNode = createNode(value, current);
+      previous = previous.nextNode;
     }
   }
 
@@ -161,17 +163,12 @@ function linkedList() {
       }
       previous = current;
       current = current.nextNode;
-
-      console.log("loop");
     }
 
     previous.nextNode = current.nextNode;
   }
 
   return {
-    get headNode() {
-      return headNode;
-    },
     append,
     prepend,
     size,
